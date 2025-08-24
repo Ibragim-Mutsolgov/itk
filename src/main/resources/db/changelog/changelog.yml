@@ -1,0 +1,29 @@
+databaseChangeLog:
+  - changeSet:
+      id: DEV-1
+      author: Igor
+      changes:
+        - createTable:
+            tableName: wallet
+            remarks: Таблица с кошельками
+            columns:
+              - column:
+                  name: wallet_uuid
+                  type: uuid
+                  defaultValueComputed: gen_random_uuid()
+                  constraints:
+                    unique: true
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: amount
+                  type: DECIMAL(19,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: version
+                  type: BIGINT
+                  defaultValue: 0
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
